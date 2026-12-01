@@ -1,0 +1,219 @@
+{
+  "started_at": "2026-12-01T16:49:43.067218+00:00",
+  "finished_at": "2026-12-01T16:50:56.048474+00:00",
+  "host": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "bootstrap_python": "3.11.16 (main, Sep 29 2026, 14:49:58) [Clang 22.1.3 ]"
+  },
+  "boundaries": {
+    "same_host": true,
+    "cross_platform_verified": false,
+    "platform_scope": "This run only; other hosts/platforms untested",
+    "package_caches_allowed": true,
+    "cache_reuse_measured": false,
+    "fresh_venv": true,
+    "fresh_node_modules": true,
+    "fresh_runtime": true,
+    "real_model_calls": false,
+    "real_candidate_data": false,
+    "dotenv_disabled": true,
+    "environment": "nonsecret allowlist; isolated HOME",
+    "no_automatic_command_retry": true,
+    "synthetic_tests_are_not_live_acceptance": true
+  },
+  "gates": {
+    "workflow": true,
+    "source": true,
+    "copied_source": true,
+    "snapshot": true,
+    "cleanup": true,
+    "evidence": true
+  },
+  "backend": {
+    "tests": 498,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "frontend": {
+    "success": true,
+    "numTotalTests": 26,
+    "numPassedTests": 26,
+    "numFailedTests": 0,
+    "numPendingTests": 0
+  },
+  "source_report_sha256": "9d19a95519485a71633bb85e601934b457bcbfd0cff7468ac5906b13404f5fcb",
+  "commands": [
+    {
+      "name": "uv-sync",
+      "exit_code": 0,
+      "seconds": 1.501,
+      "log_sha256": "983482d329228a7e689eaf7f2cd581ae9e15e1a982ca813c95ec9417835d1190"
+    },
+    {
+      "name": "npm-ci",
+      "exit_code": 0,
+      "seconds": 1.73,
+      "log_sha256": "c92b7f815a30fd59adffe3385456e6a927966ca3ce2f7f4f248b268f9738e0bd"
+    },
+    {
+      "name": "uv-version",
+      "exit_code": 0,
+      "seconds": 0.041,
+      "log_sha256": "10418f984a6873c45ad18b51f29fa74952187edc38c133ee6ca027019e367d21"
+    },
+    {
+      "name": "node-version",
+      "exit_code": 0,
+      "seconds": 0.041,
+      "log_sha256": "f2ec568164f99546161909b0189b57bb5be3e80f8e2ccd8a51a4aed8c4055a04"
+    },
+    {
+      "name": "npm-version",
+      "exit_code": 0,
+      "seconds": 0.126,
+      "log_sha256": "005206ab803f8881d8227540b7980b37e723b69a8849edb31734a90b7e7964e2"
+    },
+    {
+      "name": "python-version",
+      "exit_code": 0,
+      "seconds": 0.023,
+      "log_sha256": "a653f483c16545a1c15153c784d7cf4e2d13dcda5a0668977e56d27b98c41eb3"
+    },
+    {
+      "name": "python-packages",
+      "exit_code": 0,
+      "seconds": 0.077,
+      "log_sha256": "67b50b6f81d022bc4673fa78c30ee6e3294a48b10d1fc2b83a050b6d030eab1d"
+    },
+    {
+      "name": "frontend-packages",
+      "exit_code": 0,
+      "seconds": 0.284,
+      "log_sha256": "eac65639b57ffdf4a5be3632024468c2bc1c32b4692e38ade5af2726027efe2c"
+    },
+    {
+      "name": "pytest",
+      "exit_code": 0,
+      "seconds": 61.246,
+      "log_sha256": "91f301cfde0bd0d24e0c79cb3f5bd5c12dad39dcae39e24cf91364a7967564ff"
+    },
+    {
+      "name": "npm-test",
+      "exit_code": 0,
+      "seconds": 2.503,
+      "log_sha256": "83ffd19636fe545c372a92ce28bc08e082a5890f4ef0fa7acce8422e34e2a8a7"
+    },
+    {
+      "name": "npm-build",
+      "exit_code": 0,
+      "seconds": 3.055,
+      "log_sha256": "792825162128b1a5b499db6c9f1802b79fa61627087ef09e4b617fa27c01173b"
+    },
+    {
+      "name": "doctor-empty",
+      "exit_code": 0,
+      "seconds": 0.079,
+      "log_sha256": "915d6f45f00037526942c65ac9893486aa37337581542c1f3518c1980582fdbf"
+    },
+    {
+      "name": "validate-fixture",
+      "exit_code": 0,
+      "seconds": 0.238,
+      "log_sha256": "e25c7016d05d5f5b5d7bfc3bd05773fde193ab5d0e49ee6d48964c1abcbf561e"
+    },
+    {
+      "name": "import-fixture",
+      "exit_code": 0,
+      "seconds": 0.181,
+      "log_sha256": "8d8581f9a3eefff49479c803ab0f78bff49909d26f71648bb7c11fb6ba8f5d7f"
+    },
+    {
+      "name": "graph-before",
+      "exit_code": 0,
+      "seconds": 0.183,
+      "log_sha256": "3f260e79df410257b69525c8a49f33735aec0b72ed1a196d13e9ad3098f060e4"
+    },
+    {
+      "name": "import-fixture-repeat",
+      "exit_code": 0,
+      "seconds": 0.183,
+      "log_sha256": "d8e9ea40354ce60fefa33f9b91dc0c227d884e0f48254b2bea1080f27b3c9569"
+    },
+    {
+      "name": "relate-before",
+      "exit_code": 0,
+      "seconds": 0.133,
+      "log_sha256": "a895b72ab8ba25c9971e018eab32c59dea94885a3859ce2db78c346e0932d561"
+    },
+    {
+      "name": "graph-after",
+      "exit_code": 0,
+      "seconds": 0.19,
+      "log_sha256": "3f260e79df410257b69525c8a49f33735aec0b72ed1a196d13e9ad3098f060e4"
+    },
+    {
+      "name": "relate-after",
+      "exit_code": 0,
+      "seconds": 0.186,
+      "log_sha256": "a895b72ab8ba25c9971e018eab32c59dea94885a3859ce2db78c346e0932d561"
+    }
+  ],
+  "http_fixture_cases": [
+    {
+      "case_id": "fixture-path",
+      "outcome": "supported",
+      "passed": true
+    },
+    {
+      "case_id": "fixture-conflict",
+      "outcome": "conflicting_evidence",
+      "passed": true
+    },
+    {
+      "case_id": "fixture-ambiguity",
+      "outcome": "needs_clarification",
+      "passed": true
+    },
+    {
+      "case_id": "fixture-missing",
+      "outcome": "insufficient_evidence",
+      "passed": true
+    },
+    {
+      "case_id": "fixture-unsupported",
+      "outcome": "unsupported",
+      "passed": true
+    },
+    {
+      "case_id": "http-depth-two",
+      "outcome": "insufficient_evidence",
+      "passed": true
+    }
+  ],
+  "relate_reopen_passed": true,
+  "verification_scope": "Exact staged-file export; 89 software files copied by reproduction runner. Publication docs and gitignore outside runner scope.",
+  "export_notes": "Summary only; absolute paths, process IDs and raw responses omitted. Raw evidence retained locally. Not hosted CI or real-model acceptance.",
+  "log_exports": [
+    {
+      "file": "pytest.log",
+      "original_sha256": "91f301cfde0bd0d24e0c79cb3f5bd5c12dad39dcae39e24cf91364a7967564ff",
+      "published_sha256": "29eaa8eb5665f168e8a4a893333da7bb70c53b31cc8196410d4141eeb8a9fa36",
+      "transform": "Removed ANSI color codes; replaced local paths with <SOFTWARE>, <WORKSPACE>, <EVIDENCE>."
+    },
+    {
+      "file": "npm-test.log",
+      "original_sha256": "83ffd19636fe545c372a92ce28bc08e082a5890f4ef0fa7acce8422e34e2a8a7",
+      "published_sha256": "fd8bf420fe1b3d90b5ee81925ce8dba469cca16b8cba6dc4dbbdf9e07fc28dfd",
+      "transform": "Removed ANSI color codes; replaced local paths with <SOFTWARE>, <WORKSPACE>, <EVIDENCE>."
+    },
+    {
+      "file": "npm-build.log",
+      "original_sha256": "792825162128b1a5b499db6c9f1802b79fa61627087ef09e4b617fa27c01173b",
+      "published_sha256": "cbfaf76185275a553e977ecb4ba78f8d3dd16bbf6d5d5aa8da604cd0b171b095",
+      "transform": "Removed ANSI color codes; replaced local paths with <SOFTWARE>, <WORKSPACE>, <EVIDENCE>."
+    }
+  ]
+}

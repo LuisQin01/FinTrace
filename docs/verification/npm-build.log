@@ -1,0 +1,14 @@
+
+> fintrace-frontend@0.1.0 build
+> tsc -b && vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 36 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                          0.56 kB │ gzip:   0.37 kB
+dist/assets/index-3iElZhX8.css          12.47 kB │ gzip:   3.64 kB
+dist/assets/index-yy4_JIHZ.js          252.94 kB │ gzip:  79.81 kB
+dist/assets/cytoscape.esm-LkGdbv2U.js  451.17 kB │ gzip: 144.51 kB
+✓ built in 1.09s

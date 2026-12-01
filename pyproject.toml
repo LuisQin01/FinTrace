@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fintrace"
+version = "0.1.0"
+description = "财报关系与证据链调查助手"
+requires-python = ">=3.11,<3.13"
+dependencies = ["relate-db==1.4.0", "fastapi>=0.115,<1", "uvicorn>=0.34,<1", "pydantic>=2.10,<3", "httpx>=0.28,<1", "python-dotenv>=1.0,<2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "pytest-asyncio>=0.25,<2"]
+
+[project.scripts]
+fintrace = "fintrace.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["backend/fintrace"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

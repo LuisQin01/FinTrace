@@ -1,0 +1,4 @@
+{"question": "虚构甲到虚构星品牌有哪些路径？", "expected": "conflicting_evidence", "source_id": "A", "target_id": "D"}
+{"question": "同名主体持有哪些公司？", "expected": "needs_clarification", "candidates": ["A", "E"]}
+{"question": "虚构甲是否与虚构孤立公司存在关系？", "expected": "insufficient_evidence", "source_id": "A", "target_id": "F"}
+{"question": "虚构乙到虚构星品牌有哪些关系路径？", "expected": "supported", "source_id": "B", "target_id": "D"}

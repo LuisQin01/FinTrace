@@ -1,0 +1,21 @@
+
+> fintrace-frontend@0.1.0 test
+> vitest run --reporter=default --reporter=json --outputFile=<EVIDENCE>/frontend-tests.json
+
+
+ RUN  v5.1.2 <SOFTWARE>/frontend
+
+ ✓ src/run-order.test.ts (1 test) 2ms
+ ✓ src/run-state.test.ts (1 test) 3ms
+ ✓ src/graph-model.test.ts (1 test) 8ms
+ ✓ src/api.test.ts (3 tests) 21ms
+ ✓ src/ResultView.test.tsx (5 tests) 133ms
+ ✓ src/fixture-mode.test.tsx (4 tests) 552ms
+ ✓ src/App.test.tsx (11 tests) 1117ms
+
+ Test Files  7 passed (7)
+      Tests  26 passed (26)
+   Start at  00:50:48
+   Duration  2.01s (environment 43%, tests 29%, setup 17%, transform 7%, import 3%)
+
+JSON report written to <EVIDENCE>/frontend-tests.json

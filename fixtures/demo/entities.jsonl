@@ -1,0 +1,6 @@
+{"id": "A", "snapshot_id": "fixture-2025", "canonical_name": "虚构甲", "entity_type": "company", "aliases_json": "[\"甲\", \"同名主体\"]"}
+{"id": "B", "snapshot_id": "fixture-2025", "canonical_name": "虚构乙", "entity_type": "company", "aliases_json": "[\"乙\"]"}
+{"id": "C", "snapshot_id": "fixture-2025", "canonical_name": "虚构丙", "entity_type": "company", "aliases_json": "[\"丙\"]"}
+{"id": "D", "snapshot_id": "fixture-2025", "canonical_name": "虚构星品牌", "entity_type": "brand", "aliases_json": "[\"星品牌\"]"}
+{"id": "E", "snapshot_id": "fixture-2025", "canonical_name": "虚构同名公司", "entity_type": "company", "aliases_json": "[\"同名主体\"]"}
+{"id": "F", "snapshot_id": "fixture-2025", "canonical_name": "虚构孤立公司", "entity_type": "company", "aliases_json": "[\"孤立公司\"]"}

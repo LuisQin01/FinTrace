@@ -1,0 +1,5 @@
+{"case_id":"fixture-path","snapshot_id":"fixture-2025","question":"虚构乙到虚构星品牌有哪些关系路径？","expected_outcome":"supported","dataset_kind":"fixture"}
+{"case_id":"fixture-conflict","snapshot_id":"fixture-2025","question":"虚构甲到虚构星品牌有哪些路径？","expected_outcome":"conflicting_evidence","dataset_kind":"fixture"}
+{"case_id":"fixture-ambiguity","snapshot_id":"fixture-2025","question":"同名主体持有哪些公司？","expected_outcome":"needs_clarification","dataset_kind":"fixture"}
+{"case_id":"fixture-missing","snapshot_id":"fixture-2025","question":"虚构甲是否与虚构孤立公司存在关系？","expected_outcome":"insufficient_evidence","dataset_kind":"fixture"}
+{"case_id":"fixture-unsupported","snapshot_id":"fixture-2025","question":"预测虚构甲的股价","expected_outcome":"unsupported","dataset_kind":"fixture"}
