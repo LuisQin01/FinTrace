@@ -120,7 +120,16 @@ it("runs a marked fixture investigation, renders a readable path, and opens exac
           run_id: "r1",
           status: "completed",
           revision: 2,
-          events: [{ tool: "find_paths", count: 1 }],
+          events: [
+            {
+              tool: "query_plan",
+              intent: "relation_paths",
+              entities: ["甲公司", "乙公司"],
+              direction: "out",
+              max_depth: 2,
+            },
+            { tool: "find_paths", count: 1 },
+          ],
           result: {
             outcome: "supported",
             answer: "虚构路径已检索",
@@ -190,6 +199,11 @@ it("runs a marked fixture investigation, renders a readable path, and opens exac
     "https://example.com/report.pdf",
   );
   expect(screen.getByRole("button", { name: "导出 Markdown" })).toBeEnabled();
+  await userEvent.click(screen.getByText(/公开工具过程/));
+  const plan = screen.getByRole("region", { name: "结构化查询计划" });
+  expect(plan).toHaveTextContent("甲公司 → 乙公司");
+  expect(plan).toHaveTextContent("沿披露方向");
+  expect(plan).toHaveTextContent("最多关系段数2");
   const call = fetcher.mock.calls.find(
     ([url]) => url === "/api/investigations",
   );

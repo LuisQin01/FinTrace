@@ -300,6 +300,7 @@ export default function App() {
         ? [`${entities[0].canonical_name}有哪些已披露的直接持股关系？`]
         : [];
   const data = run?.result ?? run?.partial_result ?? graph;
+  const queryPlan = run?.events?.find((event) => event.tool === "query_plan");
   return (
     <div className="app-shell">
       <header className="masthead">
@@ -676,6 +677,27 @@ export default function App() {
                 <summary>
                   公开工具过程 · {run.events?.length ?? 0} 条记录
                 </summary>
+                {queryPlan && (
+                  <section aria-label="结构化查询计划" className="query-plan">
+                    <h3>结构化查询计划</h3>
+                    <dl className="metadata">
+                      <dt>查询类型</dt>
+                      <dd>{queryPlan.intent ?? "未提供"}</dd>
+                      <dt>主体</dt>
+                      <dd>{queryPlan.entities?.join(" → ") || "未提供"}</dd>
+                      <dt>查询方向</dt>
+                      <dd>
+                        {queryPlan.direction === "out"
+                          ? "沿披露方向"
+                          : queryPlan.direction === "in"
+                            ? "逆向查找来源主体"
+                            : (queryPlan.direction ?? "未提供")}
+                      </dd>
+                      <dt>最多关系段数</dt>
+                      <dd>{queryPlan.max_depth ?? "未提供"}</dd>
+                    </dl>
+                  </section>
+                )}
                 <ol>
                   {run.events?.map((event, i) => (
                     <li key={i}>

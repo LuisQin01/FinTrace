@@ -1,0 +1,16 @@
+
+> fintrace-frontend@0.1.0 test
+> vitest run --maxWorkers=1
+
+
+ RUN  v5.1.2 <WORKSPACE>/frontend
+
+
+ Test Files  7 passed (7)
+      Tests  27 passed (27)
+   Start at  11:44:30
+   Duration  29.76s (tests 50%, environment 37%, setup 9%, import 3%, transform 1%)
+
+Environment  jsdom was created 7 times · 9.05s total, 37% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments

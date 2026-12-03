@@ -22,3 +22,6 @@ data/candidates/**/sources/
 /04-*.md
 /交接包校验.json
 /scripts/prepare_candidates.py
+
+# Local demonstration videos and portable delivery bundles
+/dist/

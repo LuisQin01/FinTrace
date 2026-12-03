@@ -663,6 +663,16 @@ blockquote {
 .process ol {
   padding-left: 18px;
 }
+.query-plan {
+  margin-top: 18px;
+  padding: 18px;
+  border-left: 3px solid var(--blue);
+  background: #edf4f8;
+}
+.query-plan .metadata {
+  grid-template-columns: 120px minmax(0, 1fr);
+  font-size: 14px;
+}
 .process li {
   padding: 8px 0 12px 4px;
   color: #5c7689;

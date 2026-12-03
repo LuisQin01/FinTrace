@@ -112,8 +112,15 @@ export function ResultView({
       </span>
     </button>
   );
-  const safeUrl = (url?: string) =>
-    url && /^https?:\/\//i.test(url) ? url : undefined;
+  const safeUrl = (url?: string) => {
+    if (!url || !/^https?:\/\//i.test(url)) return undefined;
+    try {
+      const host = new URL(url).hostname;
+      return host === "invalid" || host.endsWith(".invalid") ? undefined : url;
+    } catch {
+      return undefined;
+    }
+  };
   return (
     <>
       {fixture && (
@@ -269,8 +276,17 @@ export function ResultView({
             <blockquote>{ev.quote}</blockquote>
             <h3>{ev.report?.title ?? ev.report_id}</h3>
             <p className="page-label">
-              PDF 页序 {ev.pdf_page_index ?? "未提供"}（从 1 开始） · 印刷页码{" "}
-              {ev.print_page_label ?? "未提供"}
+              {ev.locator?.source_format === "fixture_text" ? (
+                <>
+                  虚构文本 · 字符范围 [{ev.locator.text_start},{" "}
+                  {ev.locator.text_end})（从 0 开始）
+                </>
+              ) : (
+                <>
+                  PDF 页序 {ev.pdf_page_index ?? "未提供"}（从 1 开始） ·
+                  印刷页码 {ev.print_page_label ?? "未提供"}
+                </>
+              )}
             </p>
             <dl className="metadata">
               <dt>发布者</dt>
@@ -291,11 +307,22 @@ export function ResultView({
                 打开原始来源 ↗
               </a>
             )}
-            {!ev.report?.file_available && (
-              <p className="subtle">
-                本页暂无本地 PDF 入口，请通过原始来源核对。
-              </p>
+            {ev.report?.text_source_available && (
+              <a
+                className="local-file"
+                href={`/api/evidence/${encodeURIComponent(ev.id)}/source?snapshot_id=${encodeURIComponent(snapshotId)}#evidence`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                查看完整原文并定位摘录 ↗
+              </a>
             )}
+            {!ev.report?.file_available &&
+              !ev.report?.text_source_available && (
+                <p className="subtle">
+                  本页暂无可用的本地原文入口，请核对来源及分发权限。
+                </p>
+              )}
             {ev.report?.file_available && (
               <a
                 className="local-file"

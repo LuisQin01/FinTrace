@@ -33,6 +33,7 @@ export interface Report {
   sha256?: string;
   source_rights_note?: string;
   file_available?: boolean;
+  text_source_available?: boolean;
 }
 export interface Evidence {
   id: string;
@@ -44,6 +45,7 @@ export interface Evidence {
   quote_match_status?: string;
   qualifier_text?: string;
   source_url?: string;
+  locator?: { source_format?: string; text_start?: number; text_end?: number };
 }
 export interface Assertion {
   id: string;
@@ -93,6 +95,11 @@ export interface Run {
     assertion_ids?: string[];
     evidence_ids?: string[];
     message?: string;
+    intent?: string;
+    entities?: string[];
+    predicates?: string[];
+    direction?: string;
+    max_depth?: number;
   }[];
   result: Result | null;
   partial_result?: Result;

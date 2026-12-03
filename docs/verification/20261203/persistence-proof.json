@@ -1,0 +1,508 @@
+{
+  "status": "passed",
+  "dataset_kind": "fixture",
+  "real_model_calls": 0,
+  "close_reopen_equal": true,
+  "graph_sha256_unchanged": true,
+  "graph_sha256": "0e1e0fcac1f2a5155fd8ae6acb88a9d94cd6421739f2bce6715680f940c5a1b6",
+  "first_open": {
+    "stats": {
+      "relate_version": "1.4.0",
+      "generation_id": "50226e937b432f6ad0006948",
+      "store_path": "generations/50226e937b432f6ad0006948/graph.rl",
+      "status": "ready",
+      "read_only": true,
+      "snapshots": [
+        {
+          "schema_version": "1",
+          "normalization_version": "1",
+          "snapshot_id": "fixture-2025",
+          "dataset_kind": "fixture",
+          "title": "虚构软件测试资料（非真实财报，无人工审核）",
+          "version": "1.0",
+          "reporting_period": "2025",
+          "files": {
+            "entities.jsonl": "ffce505c98fbbded2cefd7e7b7fc60018d78533b76cc89ea78cb4feb439a5ebf",
+            "reports.jsonl": "bbe2f9ab010fd343c24bc6ef83bd2a6f3b4e977d337e832093ae7da94933cbd7",
+            "evidence.jsonl": "9e206ba952748a1667642f963a51b53c9292b79122456a93e76df362bb46a68e",
+            "assertions.jsonl": "9e30467ed5117cb893318084ba341a7c518248adab7b324d2c1c91cd09ea99d8"
+          },
+          "generation_id": "50226e937b432f6ad0006948",
+          "id": "fixture-2025",
+          "entity_count": 6,
+          "assertion_count": 5,
+          "report_count": 1,
+          "evidence_count": 5,
+          "total_assertion_count": 5
+        }
+      ],
+      "entity_count": 6,
+      "assertion_count": 5,
+      "report_count": 1,
+      "evidence_count": 5
+    },
+    "query": {
+      "snapshot_id": "fixture-2025",
+      "source_id": "B",
+      "target_id": "D",
+      "max_depth": 3
+    },
+    "result": {
+      "paths": [
+        {
+          "entity_ids": [
+            "B",
+            "C",
+            "D"
+          ],
+          "assertion_ids": [
+            "a2",
+            "a3"
+          ]
+        }
+      ],
+      "assertions": [
+        {
+          "id": "a2",
+          "snapshot_id": "fixture-2025",
+          "subject_id": "B",
+          "predicate": "DIRECT_EQUITY",
+          "object_id": "C",
+          "review_status": "fixture_verified",
+          "observed_in_report_id": "r1",
+          "evidence_ids": [
+            "ev2"
+          ],
+          "equity_pct_decimal": "75",
+          "qualifier_text": null,
+          "valid_from": null,
+          "valid_to": null,
+          "conflict_group_id": null,
+          "reviewer": null,
+          "reviewed_at": null
+        },
+        {
+          "id": "a3",
+          "snapshot_id": "fixture-2025",
+          "subject_id": "C",
+          "predicate": "BRAND_OWNER",
+          "object_id": "D",
+          "review_status": "fixture_verified",
+          "observed_in_report_id": "r1",
+          "evidence_ids": [
+            "ev3"
+          ],
+          "equity_pct_decimal": null,
+          "qualifier_text": null,
+          "valid_from": null,
+          "valid_to": null,
+          "conflict_group_id": null,
+          "reviewer": null,
+          "reviewed_at": null
+        }
+      ],
+      "evidence": [
+        {
+          "id": "ev2",
+          "snapshot_id": "fixture-2025",
+          "report_id": "r1",
+          "quote": "虚构乙持有虚构丙75%。",
+          "pdf_page_index": 1,
+          "locator_json": "{\"pdf_page_index\": 1, \"text_start\": 30, \"text_end\": 42, \"normalization_version\": \"1\", \"source_format\": \"fixture_text\"}",
+          "quote_match_status": "matched",
+          "print_page_label": null,
+          "report": {
+            "id": "r1",
+            "snapshot_id": "fixture-2025",
+            "title": "虚构测试报告（非真实财报）",
+            "publisher": "FinTrace 软件测试",
+            "source_url": "https://example.invalid/fictional-report.txt",
+            "reporting_period": "2025",
+            "retrieved_at": "2026-11-30T00:00:00+08:00",
+            "sha256": "9e3e293173e36c265902c820a83814263b793f0d79861460c8270dc479376d1b",
+            "source_rights_note": "项目生成的虚构测试文本，可随软件分发；不是人工审核事实。",
+            "local_path": "sources/report.txt",
+            "normalized_text_path": "sources/report.txt",
+            "redistribution_allowed": true
+          },
+          "locator": {
+            "pdf_page_index": 1,
+            "text_start": 30,
+            "text_end": 42,
+            "normalization_version": "1",
+            "source_format": "fixture_text"
+          }
+        },
+        {
+          "id": "ev3",
+          "snapshot_id": "fixture-2025",
+          "report_id": "r1",
+          "quote": "虚构丙拥有虚构星品牌。",
+          "pdf_page_index": 1,
+          "locator_json": "{\"pdf_page_index\": 1, \"text_start\": 43, \"text_end\": 54, \"normalization_version\": \"1\", \"source_format\": \"fixture_text\"}",
+          "quote_match_status": "matched",
+          "print_page_label": null,
+          "report": {
+            "id": "r1",
+            "snapshot_id": "fixture-2025",
+            "title": "虚构测试报告（非真实财报）",
+            "publisher": "FinTrace 软件测试",
+            "source_url": "https://example.invalid/fictional-report.txt",
+            "reporting_period": "2025",
+            "retrieved_at": "2026-11-30T00:00:00+08:00",
+            "sha256": "9e3e293173e36c265902c820a83814263b793f0d79861460c8270dc479376d1b",
+            "source_rights_note": "项目生成的虚构测试文本，可随软件分发；不是人工审核事实。",
+            "local_path": "sources/report.txt",
+            "normalized_text_path": "sources/report.txt",
+            "redistribution_allowed": true
+          },
+          "locator": {
+            "pdf_page_index": 1,
+            "text_start": 43,
+            "text_end": 54,
+            "normalization_version": "1",
+            "source_format": "fixture_text"
+          }
+        }
+      ],
+      "truncated": false,
+      "warnings": [],
+      "conflicts": [],
+      "scanned_assertions": 5
+    },
+    "evidence": [
+      {
+        "id": "ev2",
+        "snapshot_id": "fixture-2025",
+        "report_id": "r1",
+        "quote": "虚构乙持有虚构丙75%。",
+        "pdf_page_index": 1,
+        "locator_json": "{\"pdf_page_index\": 1, \"text_start\": 30, \"text_end\": 42, \"normalization_version\": \"1\", \"source_format\": \"fixture_text\"}",
+        "quote_match_status": "matched",
+        "print_page_label": null,
+        "report": {
+          "id": "r1",
+          "snapshot_id": "fixture-2025",
+          "title": "虚构测试报告（非真实财报）",
+          "publisher": "FinTrace 软件测试",
+          "source_url": "https://example.invalid/fictional-report.txt",
+          "reporting_period": "2025",
+          "retrieved_at": "2026-11-30T00:00:00+08:00",
+          "sha256": "9e3e293173e36c265902c820a83814263b793f0d79861460c8270dc479376d1b",
+          "source_rights_note": "项目生成的虚构测试文本，可随软件分发；不是人工审核事实。",
+          "local_path": "sources/report.txt",
+          "normalized_text_path": "sources/report.txt",
+          "redistribution_allowed": true
+        },
+        "locator": {
+          "pdf_page_index": 1,
+          "text_start": 30,
+          "text_end": 42,
+          "normalization_version": "1",
+          "source_format": "fixture_text"
+        }
+      },
+      {
+        "id": "ev3",
+        "snapshot_id": "fixture-2025",
+        "report_id": "r1",
+        "quote": "虚构丙拥有虚构星品牌。",
+        "pdf_page_index": 1,
+        "locator_json": "{\"pdf_page_index\": 1, \"text_start\": 43, \"text_end\": 54, \"normalization_version\": \"1\", \"source_format\": \"fixture_text\"}",
+        "quote_match_status": "matched",
+        "print_page_label": null,
+        "report": {
+          "id": "r1",
+          "snapshot_id": "fixture-2025",
+          "title": "虚构测试报告（非真实财报）",
+          "publisher": "FinTrace 软件测试",
+          "source_url": "https://example.invalid/fictional-report.txt",
+          "reporting_period": "2025",
+          "retrieved_at": "2026-11-30T00:00:00+08:00",
+          "sha256": "9e3e293173e36c265902c820a83814263b793f0d79861460c8270dc479376d1b",
+          "source_rights_note": "项目生成的虚构测试文本，可随软件分发；不是人工审核事实。",
+          "local_path": "sources/report.txt",
+          "normalized_text_path": "sources/report.txt",
+          "redistribution_allowed": true
+        },
+        "locator": {
+          "pdf_page_index": 1,
+          "text_start": 43,
+          "text_end": 54,
+          "normalization_version": "1",
+          "source_format": "fixture_text"
+        }
+      }
+    ]
+  },
+  "reopened": {
+    "stats": {
+      "relate_version": "1.4.0",
+      "generation_id": "50226e937b432f6ad0006948",
+      "store_path": "generations/50226e937b432f6ad0006948/graph.rl",
+      "status": "ready",
+      "read_only": true,
+      "snapshots": [
+        {
+          "schema_version": "1",
+          "normalization_version": "1",
+          "snapshot_id": "fixture-2025",
+          "dataset_kind": "fixture",
+          "title": "虚构软件测试资料（非真实财报，无人工审核）",
+          "version": "1.0",
+          "reporting_period": "2025",
+          "files": {
+            "entities.jsonl": "ffce505c98fbbded2cefd7e7b7fc60018d78533b76cc89ea78cb4feb439a5ebf",
+            "reports.jsonl": "bbe2f9ab010fd343c24bc6ef83bd2a6f3b4e977d337e832093ae7da94933cbd7",
+            "evidence.jsonl": "9e206ba952748a1667642f963a51b53c9292b79122456a93e76df362bb46a68e",
+            "assertions.jsonl": "9e30467ed5117cb893318084ba341a7c518248adab7b324d2c1c91cd09ea99d8"
+          },
+          "generation_id": "50226e937b432f6ad0006948",
+          "id": "fixture-2025",
+          "entity_count": 6,
+          "assertion_count": 5,
+          "report_count": 1,
+          "evidence_count": 5,
+          "total_assertion_count": 5
+        }
+      ],
+      "entity_count": 6,
+      "assertion_count": 5,
+      "report_count": 1,
+      "evidence_count": 5
+    },
+    "query": {
+      "snapshot_id": "fixture-2025",
+      "source_id": "B",
+      "target_id": "D",
+      "max_depth": 3
+    },
+    "result": {
+      "paths": [
+        {
+          "entity_ids": [
+            "B",
+            "C",
+            "D"
+          ],
+          "assertion_ids": [
+            "a2",
+            "a3"
+          ]
+        }
+      ],
+      "assertions": [
+        {
+          "id": "a2",
+          "snapshot_id": "fixture-2025",
+          "subject_id": "B",
+          "predicate": "DIRECT_EQUITY",
+          "object_id": "C",
+          "review_status": "fixture_verified",
+          "observed_in_report_id": "r1",
+          "evidence_ids": [
+            "ev2"
+          ],
+          "equity_pct_decimal": "75",
+          "qualifier_text": null,
+          "valid_from": null,
+          "valid_to": null,
+          "conflict_group_id": null,
+          "reviewer": null,
+          "reviewed_at": null
+        },
+        {
+          "id": "a3",
+          "snapshot_id": "fixture-2025",
+          "subject_id": "C",
+          "predicate": "BRAND_OWNER",
+          "object_id": "D",
+          "review_status": "fixture_verified",
+          "observed_in_report_id": "r1",
+          "evidence_ids": [
+            "ev3"
+          ],
+          "equity_pct_decimal": null,
+          "qualifier_text": null,
+          "valid_from": null,
+          "valid_to": null,
+          "conflict_group_id": null,
+          "reviewer": null,
+          "reviewed_at": null
+        }
+      ],
+      "evidence": [
+        {
+          "id": "ev2",
+          "snapshot_id": "fixture-2025",
+          "report_id": "r1",
+          "quote": "虚构乙持有虚构丙75%。",
+          "pdf_page_index": 1,
+          "locator_json": "{\"pdf_page_index\": 1, \"text_start\": 30, \"text_end\": 42, \"normalization_version\": \"1\", \"source_format\": \"fixture_text\"}",
+          "quote_match_status": "matched",
+          "print_page_label": null,
+          "report": {
+            "id": "r1",
+            "snapshot_id": "fixture-2025",
+            "title": "虚构测试报告（非真实财报）",
+            "publisher": "FinTrace 软件测试",
+            "source_url": "https://example.invalid/fictional-report.txt",
+            "reporting_period": "2025",
+            "retrieved_at": "2026-11-30T00:00:00+08:00",
+            "sha256": "9e3e293173e36c265902c820a83814263b793f0d79861460c8270dc479376d1b",
+            "source_rights_note": "项目生成的虚构测试文本，可随软件分发；不是人工审核事实。",
+            "local_path": "sources/report.txt",
+            "normalized_text_path": "sources/report.txt",
+            "redistribution_allowed": true
+          },
+          "locator": {
+            "pdf_page_index": 1,
+            "text_start": 30,
+            "text_end": 42,
+            "normalization_version": "1",
+            "source_format": "fixture_text"
+          }
+        },
+        {
+          "id": "ev3",
+          "snapshot_id": "fixture-2025",
+          "report_id": "r1",
+          "quote": "虚构丙拥有虚构星品牌。",
+          "pdf_page_index": 1,
+          "locator_json": "{\"pdf_page_index\": 1, \"text_start\": 43, \"text_end\": 54, \"normalization_version\": \"1\", \"source_format\": \"fixture_text\"}",
+          "quote_match_status": "matched",
+          "print_page_label": null,
+          "report": {
+            "id": "r1",
+            "snapshot_id": "fixture-2025",
+            "title": "虚构测试报告（非真实财报）",
+            "publisher": "FinTrace 软件测试",
+            "source_url": "https://example.invalid/fictional-report.txt",
+            "reporting_period": "2025",
+            "retrieved_at": "2026-11-30T00:00:00+08:00",
+            "sha256": "9e3e293173e36c265902c820a83814263b793f0d79861460c8270dc479376d1b",
+            "source_rights_note": "项目生成的虚构测试文本，可随软件分发；不是人工审核事实。",
+            "local_path": "sources/report.txt",
+            "normalized_text_path": "sources/report.txt",
+            "redistribution_allowed": true
+          },
+          "locator": {
+            "pdf_page_index": 1,
+            "text_start": 43,
+            "text_end": 54,
+            "normalization_version": "1",
+            "source_format": "fixture_text"
+          }
+        }
+      ],
+      "truncated": false,
+      "warnings": [],
+      "conflicts": [],
+      "scanned_assertions": 5
+    },
+    "evidence": [
+      {
+        "id": "ev2",
+        "snapshot_id": "fixture-2025",
+        "report_id": "r1",
+        "quote": "虚构乙持有虚构丙75%。",
+        "pdf_page_index": 1,
+        "locator_json": "{\"pdf_page_index\": 1, \"text_start\": 30, \"text_end\": 42, \"normalization_version\": \"1\", \"source_format\": \"fixture_text\"}",
+        "quote_match_status": "matched",
+        "print_page_label": null,
+        "report": {
+          "id": "r1",
+          "snapshot_id": "fixture-2025",
+          "title": "虚构测试报告（非真实财报）",
+          "publisher": "FinTrace 软件测试",
+          "source_url": "https://example.invalid/fictional-report.txt",
+          "reporting_period": "2025",
+          "retrieved_at": "2026-11-30T00:00:00+08:00",
+          "sha256": "9e3e293173e36c265902c820a83814263b793f0d79861460c8270dc479376d1b",
+          "source_rights_note": "项目生成的虚构测试文本，可随软件分发；不是人工审核事实。",
+          "local_path": "sources/report.txt",
+          "normalized_text_path": "sources/report.txt",
+          "redistribution_allowed": true
+        },
+        "locator": {
+          "pdf_page_index": 1,
+          "text_start": 30,
+          "text_end": 42,
+          "normalization_version": "1",
+          "source_format": "fixture_text"
+        }
+      },
+      {
+        "id": "ev3",
+        "snapshot_id": "fixture-2025",
+        "report_id": "r1",
+        "quote": "虚构丙拥有虚构星品牌。",
+        "pdf_page_index": 1,
+        "locator_json": "{\"pdf_page_index\": 1, \"text_start\": 43, \"text_end\": 54, \"normalization_version\": \"1\", \"source_format\": \"fixture_text\"}",
+        "quote_match_status": "matched",
+        "print_page_label": null,
+        "report": {
+          "id": "r1",
+          "snapshot_id": "fixture-2025",
+          "title": "虚构测试报告（非真实财报）",
+          "publisher": "FinTrace 软件测试",
+          "source_url": "https://example.invalid/fictional-report.txt",
+          "reporting_period": "2025",
+          "retrieved_at": "2026-11-30T00:00:00+08:00",
+          "sha256": "9e3e293173e36c265902c820a83814263b793f0d79861460c8270dc479376d1b",
+          "source_rights_note": "项目生成的虚构测试文本，可随软件分发；不是人工审核事实。",
+          "local_path": "sources/report.txt",
+          "normalized_text_path": "sources/report.txt",
+          "redistribution_allowed": true
+        },
+        "locator": {
+          "pdf_page_index": 1,
+          "text_start": 43,
+          "text_end": 54,
+          "normalization_version": "1",
+          "source_format": "fixture_text"
+        }
+      }
+    ]
+  },
+  "created_at": "2026-12-03T03:41:34.507371+00:00",
+  "host": {
+    "system": "Darwin",
+    "machine": "arm64"
+  },
+  "input": "fixtures/demo",
+  "import_result": {
+    "generation_id": "50226e937b432f6ad0006948",
+    "snapshot_id": "fixture-2025",
+    "counts": {
+      "entities": 6,
+      "reports": 1,
+      "evidence": 5,
+      "assertions": 5
+    },
+    "unchanged": false
+  },
+  "archive_extraction_reopen_equal": true,
+  "files": [
+    {
+      "path": "store/active.json",
+      "size": 218,
+      "sha256": "1a0684234099274fb0553468a918d87fffc31ee5e012a93b134fbb7630f58ec5"
+    },
+    {
+      "path": "store/generations/50226e937b432f6ad0006948/graph.rl",
+      "size": 53248,
+      "sha256": "0e1e0fcac1f2a5155fd8ae6acb88a9d94cd6421739f2bce6715680f940c5a1b6"
+    },
+    {
+      "path": "store/generations/50226e937b432f6ad0006948/manifest.json",
+      "size": 627,
+      "sha256": "58e1a6fdb26829afa3fe6225cecc4e80bdc826268bafc85405f4e7dfb4620938"
+    },
+    {
+      "path": "store/generations/50226e937b432f6ad0006948/sources/sources/report.txt",
+      "size": 307,
+      "sha256": "9e3e293173e36c265902c820a83814263b793f0d79861460c8270dc479376d1b"
+    }
+  ]
+}

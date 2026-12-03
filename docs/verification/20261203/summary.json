@@ -1,0 +1,73 @@
+{
+  "backend": {
+    "passed": 513,
+    "warning_count": 1,
+    "seconds": 152.58,
+    "log": "pytest.log"
+  },
+  "frontend": {
+    "passed": 27,
+    "test_files": 7,
+    "workers": 1,
+    "log": "npm-test.log"
+  },
+  "build": {
+    "passed": true,
+    "log": "npm-build.log"
+  },
+  "scope": {
+    "same_workspace": true,
+    "existing_dependencies": true,
+    "fresh_dependency_reproduction": false,
+    "cross_platform": false,
+    "real_model_calls": false,
+    "real_financial_data": false
+  },
+  "date": "2026-12-03",
+  "original_local_log_sha256": {
+    "pytest.log": "e12afe3c86cca2fe4a1b7a696eae1af93b581ab9a4dee970d72ce93f7853fa51",
+    "pytest-module.log": "8eda778869ccf2a34f60502badb4bc7da3782c203db894160a78d9cc63ff6f47",
+    "pytest-final.log": "6e2d93044809fef121196f050721185297333ec4c5b1ea27865ebbb317e6371f",
+    "npm-test.log": "64fb22d4e720c1724dfe101922b3104441fb66ca56544139915c8c21ef7bbfaf",
+    "npm-test-retry.log": "07b94f34bd4d6254c69b425f946fcabe4081e58d794b9ddf39de5fe7619ee370",
+    "npm-build.log": "c4040934fbbb986bf3e80a00169ec10149b8a18521ca206f7b88afbd1b01bd07"
+  },
+  "exports": [
+    {
+      "file": "pytest.log",
+      "source_sha256": "6e2d93044809fef121196f050721185297333ec4c5b1ea27865ebbb317e6371f",
+      "published_sha256": "a538f7bccd33216c0ab0f05046cbb94b6c1e8d3c14eb40a0aa4ea2905095ea53",
+      "transform": "ANSI color codes removed; workspace/home paths replaced with placeholders. Content otherwise unchanged."
+    },
+    {
+      "file": "npm-test.log",
+      "source_sha256": "07b94f34bd4d6254c69b425f946fcabe4081e58d794b9ddf39de5fe7619ee370",
+      "published_sha256": "fb1cb2b43176604158ebb2aa208e183dfbdcd556ba27a40cb03bec35a0a94e0a",
+      "transform": "ANSI color codes removed; workspace/home paths replaced with placeholders. Content otherwise unchanged. Trailing blank lines removed."
+    },
+    {
+      "file": "npm-build.log",
+      "source_sha256": "c4040934fbbb986bf3e80a00169ec10149b8a18521ca206f7b88afbd1b01bd07",
+      "published_sha256": "c4040934fbbb986bf3e80a00169ec10149b8a18521ca206f7b88afbd1b01bd07",
+      "transform": "ANSI color codes removed; workspace/home paths replaced with placeholders. Content otherwise unchanged."
+    },
+    {
+      "file": "model-run.json",
+      "source_sha256": "0e2b1c731f2a1440d9c82dc2079ba31c8bc7d7e1948590c229f5f06a47639d06",
+      "published_sha256": "0e2b1c731f2a1440d9c82dc2079ba31c8bc7d7e1948590c229f5f06a47639d06",
+      "transform": "ANSI color codes removed; workspace/home paths replaced with placeholders. Content otherwise unchanged."
+    },
+    {
+      "file": "persistence-proof.json",
+      "source_sha256": "7d554d48f963ca7eb81fbeb814a6a6867d8e45f4f14575e1b56892e600ec5be1",
+      "published_sha256": "7d554d48f963ca7eb81fbeb814a6a6867d8e45f4f14575e1b56892e600ec5be1",
+      "transform": "ANSI color codes removed; workspace/home paths replaced with placeholders. Content otherwise unchanged."
+    }
+  ],
+  "notes": [
+    "Regression tests used existing dependencies on macOS; not a fresh-environment or hosted CI run.",
+    "Earlier environment-restricted attempts and the initial frontend timeout are preserved locally and described in verification-summary.md.",
+    "model-run.json is a separate actual remote-model run over fictional data; software tests and persistence checks do not call a model.",
+    "Video, generated graph archive, private configuration and real-data candidates are not included in this Git publication."
+  ]
+}

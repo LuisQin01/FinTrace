@@ -143,3 +143,55 @@ it("renders untrusted report text as text and refuses executable source URLs", a
   ).not.toBeInTheDocument();
   expect(screen.getByText(/结果已截断/)).toBeInTheDocument();
 });
+
+it("opens verified fixture text with its character locator, without a fake PDF or placeholder link", async () => {
+  const ev = {
+    id: "ev2",
+    quote: "虚构乙持有虚构丙75%。",
+    report_id: "r1",
+    pdf_page_index: 1,
+    locator: { source_format: "fixture_text", text_start: 30, text_end: 42 },
+    report: {
+      id: "r1",
+      title: "虚构测试报告",
+      source_url: "https://example.invalid/fictional-report.txt",
+      text_source_available: true,
+      file_available: false,
+    },
+  };
+  vi.stubGlobal(
+    "fetch",
+    vi.fn().mockResolvedValue(new Response(JSON.stringify(ev))),
+  );
+  render(
+    <ResultView
+      snapshotId="fixture-2025"
+      entities={[]}
+      data={{
+        assertions: [
+          {
+            id: "a2",
+            subject_id: "B",
+            object_id: "C",
+            predicate: "DIRECT_EQUITY",
+            evidence_ids: ["ev2"],
+          },
+        ],
+        evidence: [],
+      }}
+    />,
+  );
+  await userEvent.click(screen.getByRole("button", { name: /B.*直接持股.*C/ }));
+  const source = await screen.findByRole("link", {
+    name: /查看完整原文并定位摘录/,
+  });
+  expect(source).toHaveAttribute(
+    "href",
+    "/api/evidence/ev2/source?snapshot_id=fixture-2025#evidence",
+  );
+  expect(screen.getByText(/虚构文本.*字符范围 \[30, 42\)/)).toBeInTheDocument();
+  expect(screen.queryByText(/PDF 页序/)).not.toBeInTheDocument();
+  expect(
+    screen.queryByRole("link", { name: /打开原始来源/ }),
+  ).not.toBeInTheDocument();
+});

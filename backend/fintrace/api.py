@@ -4,13 +4,14 @@ from __future__ import annotations
 import asyncio
 import importlib.metadata
 import json
+from html import escape
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from starlette.exceptions import HTTPException as StarletteHTTPException
@@ -54,10 +55,15 @@ def markdown_export(result: dict) -> str:
     lines += ['', '## 原文证据', '']
     for e in result['evidence']:
         report = e.get('report', {})
+        locator = e.get('locator') or json.loads(e.get('locator_json') or '{}')
+        text_source = locator.get('source_format') == 'fixture_text'
+        location = (f"虚构文本字符范围：[{locator.get('text_start')}, {locator.get('text_end')})（从 0 开始）"
+                    if text_source else f"PDF 物理页序：{e['pdf_page_index']}；印刷页码：{e.get('print_page_label') or '未提供'}")
+        source = (f"本地虚构文本 {report.get('local_path', '未提供')}" if text_source
+                  else report.get('source_url', ''))
         lines += [f"### {e['id']}", '', e['quote'], '',
                   f"报告：{report.get('title', e['report_id'])}；报告期：{report.get('reporting_period', '')}",
-                  f"PDF 物理页序：{e['pdf_page_index']}；印刷页码：{e.get('print_page_label') or '未提供'}",
-                  f"来源：{report.get('source_url', '')}", '']
+                  location, f"来源：{source}", '']
     lines += ['## 缺口', '', *['- '+g for g in result['gaps']], '', f"截断：{result['truncated']}", '']
     return '\n'.join(lines)
 
@@ -189,7 +195,34 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             item['report']['file_available'] = available is not None
         except (ValueError, OSError):
             item['report']['file_available'] = False
+        try:
+            text_source = await asyncio.to_thread(app.state.graph.evidence_text_source, snapshot_id, evidence_id)
+            item['report']['text_source_available'] = text_source is not None
+        except (ValueError, OSError):
+            item['report']['text_source_available'] = False
         return item
+
+    @app.get('/api/evidence/{evidence_id}/source', response_class=HTMLResponse)
+    async def evidence_source(evidence_id: str, snapshot_id: str):
+        snapshot(snapshot_id)
+        source = await asyncio.to_thread(app.state.graph.evidence_text_source, snapshot_id, evidence_id)
+        if source is None:
+            abort(404, 'source_file_unavailable', '没有获准分发且可定位的本地虚构文本原文。')
+        item, text = source['evidence'], source['text']
+        report = item['report']
+        start, end = source['text_start'], source['text_end']
+        title = escape(report['title'])
+        html = f'''<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} · FinTrace</title>
+<style>body{{margin:0;background:#f4f6f8;color:#233443;font:18px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}}header{{background:#142c43;color:white;padding:24px 7%}}main{{max-width:1050px;margin:30px auto;padding:0 28px}}h1{{font-size:28px}}.notice{{padding:12px 18px;background:#fff4da;border-left:4px solid #bc8b21}}pre{{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #dfe5e9;border-radius:6px;padding:26px;font:inherit;line-height:2.3}}mark{{background:#ffde89;padding:3px 0}}code{{overflow-wrap:anywhere;font-size:13px}}.meta{{font-size:15px;color:#526677}}</style>
+<header><strong>FinTrace / 原文核对 · Source evidence</strong></header><main>
+<p class="notice">虚构示例原文，不是真实财报或人工审核事实。<br>Fictional sample source; not a real financial report or human-reviewed fact.</p>
+<h1>{title}</h1><p>完整本地原文 · Full source text</p>
+<p class="meta">证据 {escape(item['id'])} · 字符范围 [{start}, {end})（从 0 开始） · 原文匹配 matched<br>Highlighted quotation matches the verified original text.</p>
+<pre>{escape(text[:start])}<mark id="evidence">{escape(text[start:end])}</mark>{escape(text[end:])}</pre>
+<p class="meta">发布者：{escape(report['publisher'])} · 报告期：{escape(report['reporting_period'])}<br>来源：{escape(report['local_path'])}<br>SHA-256：<code>{escape(report['sha256'])}</code></p>
+<p class="meta">{escape(report['source_rights_note'])}</p></main></html>'''
+        return HTMLResponse(html, headers={'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'", 'X-Content-Type-Options': 'nosniff'})
 
     @app.get('/api/reports/{report_id}/file')
     async def report_file(report_id: str, snapshot_id: str):

@@ -210,6 +210,34 @@ class GraphService:
             raise ValueError('report file integrity check failed')
         return path
 
+    def evidence_text_source(self, snapshot_id: str, evidence_id: str) -> dict | None:
+        """Expose an explicitly distributable original fixture TXT, never a PDF extraction."""
+        item = self.evidence(snapshot_id, evidence_id)
+        if item is None or self._call(self._review_status, snapshot_id) != 'fixture_verified':
+            return None
+        report, locator = item['report'], item['locator']
+        relative = report.get('local_path')
+        if (not relative or not report.get('redistribution_allowed', False)
+                or report.get('normalized_text_path') != relative
+                or locator.get('source_format') != 'fixture_text'
+                or self._store_path is None):
+            return None
+        sources = safe_path(self._store_path.parent, 'sources')
+        path = safe_path(sources, relative)
+        if path.suffix.lower() != '.txt' or not path.is_file():
+            return None
+        if path.stat().st_size > 1024 * 1024:
+            raise ValueError('text source exceeds viewer limit')
+        raw = path.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != report['sha256']:
+            raise ValueError('text source integrity check failed')
+        text = raw.decode('utf-8')
+        start, end = locator.get('text_start'), locator.get('text_end')
+        if (type(start) is not int or type(end) is not int or not 0 <= start < end <= len(text)
+                or item['quote_match_status'] != 'matched' or text[start:end] != item['quote']):
+            raise ValueError('text source quote locator mismatch')
+        return {'evidence': item, 'text': text, 'text_start': start, 'text_end': end}
+
     def paths(self, snapshot_id: str, source_id: str, target_id: str, max_depth=3, predicates=None) -> dict:
         if type(max_depth) is not int or not 1 <= max_depth <= 3:
             raise ValueError('max_depth must be an integer between 1 and 3')
